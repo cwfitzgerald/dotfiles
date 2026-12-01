@@ -10,7 +10,6 @@ fmt-branch = ["util", "exec", "--", "nu", '{{ .chezmoi.homeDir }}/.config/jj/scr
 log-gpg = ["log", "--config", "ui.show-cryptographic-signatures=true"]
 pr-diff = ["diff", "-f", "fork_point(@ | trunk())", "-t", "@"]
 update = ["rebase", "-s", "stems", "-d", "trunk()"]
-ws-rm = ["util", "exec", "--", "nu", '{{ .chezmoi.homeDir }}/.config/jj/scripts/ws-rm.nu']
 
 [revsets]
 # Sign each unsigned commit in a push that I committed, which includes commits of other authors that I rewrote.
@@ -43,9 +42,9 @@ private-commits = "private_commits"
 
 [ui]
 {{- if eq .chezmoi.os "windows" }}
-editor = "code.cmd --wait"
+editor = ["code.cmd", "--wait", "--goto", "$path:$line"]
 {{- else }}
-editor = "code --wait"
+editor = ["code", "--wait", "--goto", "$path:$line"]
 {{- end }}
 default-command = "log"
 diff-editor = ":builtin"

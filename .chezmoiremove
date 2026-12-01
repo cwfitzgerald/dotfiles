@@ -2,3 +2,6 @@
 .local/bin/context-mode
 .claude/hooks/context-mode-cache-heal.mjs
 .pi/agent/mcp.json
+
+# Scripts that this repo does not install.
+.config/jj/scripts/ws-rm.nu
