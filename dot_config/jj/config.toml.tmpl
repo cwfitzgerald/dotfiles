@@ -13,6 +13,8 @@ update = ["rebase", "-s", "stems", "-d", "trunk()"]
 ws-rm = ["util", "exec", "--", "nu", '{{ .chezmoi.homeDir }}/.config/jj/scripts/ws-rm.nu']
 
 [revsets]
+# Sign each unsigned commit in a push that I committed, which includes commits of other authors that I rewrote.
+git-sign-on-push = '~signed() & committer_name(exact:"Connor Fitzgerald")'
 log = """
     present(@) | 
         ancestors(immutable_heads().. ~ (storage_commits ~ ..@), 2) |
@@ -36,7 +38,6 @@ backend = "ssh"
 allowed-signers = '{{ .chezmoi.homeDir }}/.ssh/allowed_signers'
 
 [git]
-sign-on-push = true
 # Prevent pushing work in progress or anything explicitly labeled "private"
 private-commits = "private_commits"
 
