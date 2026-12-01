@@ -28,8 +28,8 @@ Library/**
 {{/* Single-identity machine: the per-directory identity split is not deployed. */}}
 .config/jj/conf.d
 .config/jj/conf.d/**
-.config/git
 .config/git/identity-*
+.config/git/whoami.nu
 {{/* One GitHub account, so gh needs no routing and ~/.config/gh is enough. */}}
 .local/bin/gh
 {{- end }}
