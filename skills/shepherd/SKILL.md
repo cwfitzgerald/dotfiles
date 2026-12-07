@@ -21,6 +21,9 @@ and after a compaction rebuild it from GitHub (`gh pr view`), not memory.
 
 | PR | State | Next step | Who acts |
 |---|---|---|---|
+| [#123](https://github.com/OWNER/REPO/pull/123) | … | … | … |
+
+Write every PR number in a table as a link to the PR.
 
 ## Intake, per PR
 
