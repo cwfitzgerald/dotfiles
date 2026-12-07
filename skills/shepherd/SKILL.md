@@ -111,9 +111,20 @@ question the PR asks, what to ask the author, and a drafted comment.
 
 ## Waiting
 
-One background watcher per queued PR: loop until merged, closed,
-`queue: dequeued`, or a failed check. Exclude checks known to be stale.
-Never wait for a bot reply comment.
+Run `pr-wait.py` from this skill's folder in the background, one call for
+all queued PRs:
+
+```
+python3 <skill folder>/pr-wait.py -R gfx-rs/wgpu 11044 11051
+```
+
+It prints a line when a PR's status changes. It exits 0 when every PR is
+merged, and 1 when one needs attention: closed, conflicted, dequeued, a
+failed check, a queue command without the bot's 👍, or a bot comment after
+the command. With `--checks`, an open PR with all checks green counts as
+done; use that for PRs you do not queue. `--ignore-check NAME` skips a
+check. Only the newest run of each check counts, so a stale red run does
+not trip it.
 
 ## wgpu: Mergify
 
