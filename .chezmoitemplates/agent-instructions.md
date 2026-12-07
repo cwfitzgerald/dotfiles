@@ -62,7 +62,7 @@ All commits made should pass linting and formatting. To run a command on every c
 
 When making a branch, prefix said branch name with `cf/`. Never use `claude/` or `codex/`.
 
-All PRs should follow the project's PR template. PR descriptions should be more conversational than otherwise, but should be particularly terse.
+All PRs should follow the project's PR template. PR descriptions should be more conversational than otherwise, but should be particularly terse. Before you edit a PR description, read the current one from the host: I may have changed it.
 {{- end }}
 
 # Local Tooling
