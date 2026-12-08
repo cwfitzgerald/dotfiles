@@ -57,6 +57,9 @@ The user can override each of these per PR.
   GitHub.
 - With squash merges the PR title and body become the commit. After a
   change of behaviour, check that they still describe it.
+- A required check that never appears on the PR means the branch
+  predates the workflow that adds it. Rebase. `pr-wait.py` does not
+  report a missing check.
 - Before you close a PR as fixed elsewhere, confirm it against trunk.
 - Report what you did not verify.
 - When the user ends the session, remove the fork remotes, bookmarks and
@@ -164,9 +167,6 @@ not trip it.
 - `Install Vulkan SDK` may crawl for an hour. Treat it as infrastructure.
 - Renovate stops rebasing a branch once someone else commits to it.
 - `gh` prints hints on stderr; job logs need `--allow-escape-sequences`.
-- A required check that never appears on the PR means the branch
-  predates the workflow that adds it. Rebase. `pr-wait.py` does not
-  report a missing check.
 
 ## Other repositories
 
