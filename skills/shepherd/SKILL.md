@@ -103,8 +103,9 @@ You own the end-to-end. Subagents do anything beyond mechanics.
 - Read the diff and rerun the key tests yourself before you relay.
 - Fix the clear findings. Relay the rest as numbered decisions with a
   recommendation.
-- Push only after the user has seen the change, or asks to see it on
-  GitHub.
+- Push without asking when the change holds no decision for the user.
+  Otherwise push only after the user has seen the change, or asks to see
+  it on GitHub.
 
 ### Verdict mode
 
