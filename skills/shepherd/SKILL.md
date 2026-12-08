@@ -139,7 +139,9 @@ not trip it.
   Mergify answers with a 👍 reaction on the comment, not a reply.
 - A queue request may precede green CI. `queue: queued` appears when
   approval and required checks are satisfied.
-- Any push after the request cancels it. Request again after every push.
+- Any push after the request cancels it. Request again after every push,
+  but wait 10 seconds first. Mergify posts the cancellation late, and
+  `pr-wait.py` reads it as the answer to the new request.
 - Dequeue adds `queue: dequeued` and a comment that pings the author with
   the reason. The "Mergify Merge Queue" check on the head commit has the
   detail. Fix, then request again.
