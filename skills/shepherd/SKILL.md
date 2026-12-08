@@ -164,6 +164,9 @@ not trip it.
 - `Install Vulkan SDK` may crawl for an hour. Treat it as infrastructure.
 - Renovate stops rebasing a branch once someone else commits to it.
 - `gh` prints hints on stderr; job logs need `--allow-escape-sequences`.
+- A required check that never appears on the PR means the branch
+  predates the workflow that adds it. Rebase. `pr-wait.py` does not
+  report a missing check.
 
 ## Other repositories
 
