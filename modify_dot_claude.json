@@ -1,0 +1,21 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Claude Code keeps user-scope MCP servers in this state file and writes it
+       often. Set only the servers from .mcpServers, and copy the file unchanged
+       when they are already correct. A rewrite sorts the keys. */ -}}
+{{- $cfg := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $cfg = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $changed := false -}}
+{{- range $name, $server := .mcpServers -}}
+{{-   $want := dict "type" "stdio" "command" $server.command "args" $server.args "env" (dict) -}}
+{{-   if ne (toJson (dig "mcpServers" $name "" $cfg)) (toJson $want) -}}
+{{-     $cfg = setValueAtPath (list "mcpServers" $name) $want $cfg -}}
+{{-     $changed = true -}}
+{{-   end -}}
+{{- end -}}
+{{- if $changed -}}
+{{ toPrettyJson $cfg }}
+{{- else -}}
+{{ .chezmoi.stdin }}
+{{- end -}}

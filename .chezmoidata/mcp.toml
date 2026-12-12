@@ -1,0 +1,10 @@
+# User-scope MCP servers for Claude (modify_dot_claude.json) and Codex
+# (dot_codex/modify_config.toml).
+#
+# Removing an entry does not remove the server: remove it by hand.
+#
+# The build123d-mcp version is also the tag in skills/b123d-*/skill.toml.
+# Python 3.12 is the upstream default.
+[mcpServers.build123d]
+command = "uv"
+args = ["tool", "run", "--python", "3.12", "build123d-mcp@0.3.92"]

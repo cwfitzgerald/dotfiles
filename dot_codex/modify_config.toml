@@ -1,2 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
-{{ .chezmoi.stdin | fromToml | setValueAtPath "allow_login_shell" false | toToml }}
+{{- $cfg := .chezmoi.stdin | fromToml | setValueAtPath "allow_login_shell" false -}}
+{{- range $name, $server := .mcpServers -}}
+{{- /* Codex waits 10 s for a server by default; a uv launch can take longer. */ -}}
+{{-   $cfg = setValueAtPath (list "mcp_servers" $name) (dict "command" $server.command "args" $server.args "startup_timeout_sec" 60) $cfg -}}
+{{- end -}}
+{{ $cfg | toToml }}

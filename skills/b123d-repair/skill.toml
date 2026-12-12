@@ -1,0 +1,6 @@
+# Upstream skill for build123d-mcp. Keep the tag equal to the server version in
+# .chezmoidata/mcp.toml.
+[archive]
+url = "https://github.com/pzfreo/build123d-mcp/archive/refs/tags/v0.3.92.tar.gz"
+stripComponents = 5
+include = ["*/src/build123d_mcp/skills/b123d-repair/**"]
