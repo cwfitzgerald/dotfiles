@@ -132,3 +132,10 @@ prefix_rule(
     pattern = ["pnpm", ["install", "run", "test"]],
     decision = "allow",
 )
+
+# Approves the escalation of the `claude` skill. Claude Code needs the network
+# and its login, and its own auto mode checks each action.
+prefix_rule(
+    pattern = ["{{ .chezmoi.homeDir }}/.codex/skills/claude/claude-task.py"],
+    decision = "allow",
+)

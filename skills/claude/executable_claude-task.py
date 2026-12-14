@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one Claude Code turn for another agent.
 
-Reads the brief from stdin. Prints `session: <id>` and then the final message
+Takes the brief as its last argument. Prints `session: <id>` and then the final message
 of Claude. Exits non-zero, with the Claude errors on stderr, if the turn fails.
 """
 
@@ -11,15 +11,15 @@ import subprocess
 import sys
 
 parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-parser.add_argument("--write", action="store_true", help="let Claude edit the workspace")
 parser.add_argument("--resume", metavar="SESSION", help="continue this session")
 parser.add_argument("-C", "--cd", metavar="DIR", help="working directory")
 parser.add_argument("-m", "--model")
 parser.add_argument("--effort")
+parser.add_argument("brief")
 args = parser.parse_args()
 
-# Auto mode lets a classifier approve actions; plan mode only reads.
-cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto" if args.write else "plan"]
+# In auto mode, a classifier decides on each action.
+cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto"]
 if args.resume:
     cmd += ["--resume", args.resume]
 if args.model:
@@ -27,7 +27,7 @@ if args.model:
 if args.effort:
     cmd += ["--effort", args.effort]
 
-proc = subprocess.run(cmd, stdin=sys.stdin, capture_output=True, text=True, cwd=args.cd)
+proc = subprocess.run(cmd, input=args.brief, capture_output=True, text=True, cwd=args.cd)
 
 try:
     result = json.loads(proc.stdout)
