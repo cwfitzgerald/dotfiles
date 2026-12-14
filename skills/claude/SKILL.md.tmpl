@@ -17,8 +17,7 @@ as a single command, with no heredoc or pipe. A rule then approves the request.
 {{ .chezmoi.homeDir }}/.codex/skills/claude/claude-task.py [--resume SESSION] [-C DIR] [-m MODEL] [--effort LEVEL] -- '<brief>'
 ```
 
-- Claude knows only the brief. Write it as for a fresh subagent: the goal,
-  the files, what you already ruled out, and the form of the report.
+- Brief Claude exactly as you brief a subagent.
 - To send a follow-up, give `--resume` with the session id. Claude keeps the
   context of the session.
 - A turn can take many minutes. Give the command a long timeout.

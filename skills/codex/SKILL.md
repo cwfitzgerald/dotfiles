@@ -14,8 +14,7 @@ python3 <skill folder>/codex-task.py [--write] [--resume THREAD] [-C DIR] [-m MO
 BRIEF
 ```
 
-- Codex knows only the brief. Write it as for a fresh subagent: the goal,
-  the files, what you already ruled out, and the form of the report.
+- Brief Codex exactly as you brief a subagent.
 - Codex can only read by default. Give `--write` to let it edit the working
   directory; the Codex reviewer then decides on each escalation, such as
   network access.
