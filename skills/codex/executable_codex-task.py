@@ -27,7 +27,10 @@ else:
 if args.effort:
     config.append(f'model_reasoning_effort="{args.effort}"')
 
+# -C must come before `resume`: there it also overrides the directory of the thread.
 cmd = ["codex", "exec"]
+if args.cd:
+    cmd += ["-C", args.cd]
 if args.resume:
     cmd += ["resume", args.resume]
 cmd += ["--json", "--skip-git-repo-check"]
@@ -37,12 +40,14 @@ if args.model:
     cmd += ["-m", args.model]
 cmd.append("-")
 
-proc = subprocess.run(cmd, stdin=sys.stdin, capture_output=True, text=True, cwd=args.cd)
+proc = subprocess.run(cmd, stdin=sys.stdin, capture_output=True, text=True)
 
 thread = args.resume
 message = None
+completed = False
 errors = []
-for line in proc.stdout.splitlines():
+# Not splitlines(): it also splits at U+2028 inside a JSON string.
+for line in proc.stdout.split("\n"):
     try:
         event = json.loads(line)
     except json.JSONDecodeError:
@@ -52,6 +57,8 @@ for line in proc.stdout.splitlines():
         thread = event["thread_id"]
     elif kind == "item.completed" and event["item"].get("type") == "agent_message":
         message = event["item"]["text"]
+    elif kind == "turn.completed":
+        completed = True
     elif kind in ("error", "turn.failed"):
         errors.append(line)
 
@@ -59,7 +66,7 @@ if thread:
     print(f"thread: {thread}")
 if message is not None:
     print(message)
-if proc.returncode != 0 or message is None or any('"turn.failed"' in e for e in errors):
+if proc.returncode != 0 or not completed or message is None:
     sys.stderr.write(proc.stderr)
     sys.stderr.write("\n".join(errors) + "\n")
     sys.exit(proc.returncode or 1)

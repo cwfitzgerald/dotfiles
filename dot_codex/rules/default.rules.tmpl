@@ -134,7 +134,7 @@ prefix_rule(
 )
 
 # Approves the escalation of the `claude` skill. Claude Code needs the network
-# and its login, and its own auto mode checks each action.
+# and its login. Its auto mode classifier checks actions that no rule allows.
 prefix_rule(
     pattern = ["{{ .chezmoi.homeDir }}/.codex/skills/claude/claude-task.py"],
     decision = "allow",

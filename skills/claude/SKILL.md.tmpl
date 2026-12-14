@@ -6,7 +6,7 @@ description: Give a task to Claude Code and get its report back, as with a subag
 # Claude
 
 `claude-task.py` in this skill's folder runs one Claude Code turn in auto
-mode, where a classifier decides on each action. It takes the brief as its last
+mode, without the settings of the project. It takes the brief as its last
 argument and prints `session: <id>` and then the final message of Claude.
 
 Claude needs the network and its login, so the script must run outside the
@@ -14,7 +14,7 @@ sandbox. Request escalated permissions, and run the script by this exact path
 as a single command, with no heredoc or pipe. A rule then approves the request.
 
 ```
-{{ .chezmoi.homeDir }}/.codex/skills/claude/claude-task.py [--resume SESSION] [-C DIR] [-m MODEL] [--effort LEVEL] '<brief>'
+{{ .chezmoi.homeDir }}/.codex/skills/claude/claude-task.py [--resume SESSION] [-C DIR] [-m MODEL] [--effort LEVEL] -- '<brief>'
 ```
 
 - Claude knows only the brief. Write it as for a fresh subagent: the goal,

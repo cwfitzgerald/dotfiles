@@ -18,8 +18,9 @@ parser.add_argument("--effort")
 parser.add_argument("brief")
 args = parser.parse_args()
 
-# In auto mode, a classifier decides on each action.
-cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto"]
+# The caller can choose any directory, so do not load its project settings, which can
+# hold hooks. In auto mode, a classifier decides on each action that no rule allows.
+cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto", "--setting-sources", "user"]
 if args.resume:
     cmd += ["--resume", args.resume]
 if args.model:
@@ -40,5 +41,5 @@ if session:
 if "result" in result:
     print(result["result"])
 if proc.returncode != 0 or result.get("is_error") or "result" not in result:
-    sys.stderr.write(proc.stderr or proc.stdout)
+    sys.stderr.write(proc.stderr if result else proc.stderr + proc.stdout)
     sys.exit(proc.returncode or 1)
