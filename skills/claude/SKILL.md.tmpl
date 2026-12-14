@@ -26,3 +26,20 @@ as a single command, with no heredoc or pipe. A rule then approves the request.
   on the same files at the same time.
 - The report is a claim, not proof. Check the diff or the result before you
   tell the user that the work is done.
+
+## Models
+
+Without `-m`, Claude uses the default model of the user's account. Give the
+alias of a family to get its newest model:
+
+- `opus` is like the newest astra model. Use it for serious work and work
+  that needs critical thought, such as non-trivial implementation, debugging,
+  and review.
+- `sonnet` is like the newest sol model. Use it for moderate, well-scoped
+  work.
+- `haiku` is for cheap, mechanical work with a result that is easy to check,
+  such as a test run.
+- Do not use `fable` unless the user asks for it.
+
+When in doubt, choose the higher tier. Effort is `low`, `medium`, `high`,
+`xhigh` or `max`.

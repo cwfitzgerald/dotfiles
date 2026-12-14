@@ -26,3 +26,17 @@ BRIEF
   the same files at the same time.
 - The report is a claim, not proof. Check the diff or the result before you
   tell the user that the work is done.
+
+## Models
+
+Without `-m`, Codex uses the model and effort from the user's Codex config.
+Choose a model as you choose a subagent model:
+
+- The newest `astra` model is like Opus. Use it for serious work and work
+  that needs critical thought, such as non-trivial implementation, debugging,
+  and review.
+- The newest `sol` model is like Sonnet. Use it for moderate, well-scoped
+  work.
+
+`codex debug models` lists the models. The newest model of a family has the
+highest version. Effort is `low`, `medium`, `high`, `xhigh` or `max`.
