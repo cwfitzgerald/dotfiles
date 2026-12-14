@@ -7,8 +7,10 @@ of Claude. Exits non-zero, with the Claude errors on stderr, if the turn fails.
 
 import argparse
 import json
+import os
 import subprocess
 import sys
+from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 parser.add_argument("--resume", metavar="SESSION", help="continue this session")
@@ -18,9 +20,15 @@ parser.add_argument("--effort")
 parser.add_argument("brief")
 args = parser.parse_args()
 
-# The caller can choose any directory, so do not load its project settings, which can
-# hold hooks. In auto mode, a classifier decides on each action that no rule allows.
-cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto", "--setting-sources", "user"]
+# `claude -p` skips the trust dialog and runs the hooks of the project. Refuse a
+# directory unless it, or a parent, is trusted in an interactive session.
+workdir = Path(os.path.realpath(args.cd or "."))
+projects = json.loads((Path.home() / ".claude.json").read_text()).get("projects", {})
+if not any(projects.get(str(d), {}).get("hasTrustDialogAccepted") for d in (workdir, *workdir.parents)):
+    sys.exit(f"{workdir} is not trusted. Open Claude Code there once and accept the trust dialog.")
+
+# In auto mode, a classifier decides on each action that no rule allows.
+cmd = ["claude", "-p", "--output-format", "json", "--permission-mode", "auto"]
 if args.resume:
     cmd += ["--resume", args.resume]
 if args.model:

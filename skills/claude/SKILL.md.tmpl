@@ -6,8 +6,9 @@ description: Give a task to Claude Code and get its report back, as with a subag
 # Claude
 
 `claude-task.py` in this skill's folder runs one Claude Code turn in auto
-mode, without the settings of the project. It takes the brief as its last
-argument and prints `session: <id>` and then the final message of Claude.
+mode. It takes the brief as its last argument and prints `session: <id>` and
+then the final message of Claude. It refuses a directory that the user has not
+trusted in Claude Code.
 
 Claude needs the network and its login, so the script must run outside the
 sandbox. Request escalated permissions, and run the script by this exact path
