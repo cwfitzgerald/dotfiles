@@ -32,27 +32,47 @@ A slice needs three profiles that agree: machine, process, and filament.
   `~/Library/Application Support` on macOS).
 - The names of the presets that the user last selected in the GUI are in the
   `presets` object of `BambuStudio.conf` in the config directory. Use them
-  unless the user asks for other presets. The system preset `<name>` is the
-  file `<name>.json`.
+  unless the user asks for other presets. `profiles/BBL.json` maps the name of
+  each system preset to its file.
 
 Each process and filament name ends with a printer code, such as
 `@BBL A1M` for the A1 mini 0.4 nozzle. Use a process and a filament with the
 code of the machine. A mismatch fails with return code -17.
 
+## Resolve the presets
+
+Do not give the preset files to the command line directly. It ignores their
+`inherits` and `include` keys and does not report an error. The result has
+default settings, such as a wrong layer height, and start and end G-code that is
+not for the printer and can move the axes past their limits.
+
+`resolve-presets.py` in this skill's folder writes complete presets:
+
+```sh
+python3 <skill folder>/resolve-presets.py --out presets --bed "Textured PEI Plate" \
+  "Bambu Lab A1 mini 0.4 nozzle" "0.20mm Standard @BBL A1M" "Bambu PLA Basic @BBL A1M"
+```
+
+It writes `machine.json`, `process.json`, and `filament.json` into the `--out`
+folder. `--bed` sets the build plate, which sets the bed temperature. The
+command line assumes a Cool Plate if no plate is set. Ask the user which plate
+they use if you do not know. A smooth PEI plate is `High Temp Plate`. To change
+a setting, edit the written file.
+
 ## Command
 
 The command line reads STL and 3MF. It does not read STEP (return code -6),
 so export STL from the CAD tool. Make the `--outputdir` folder before you
-slice: without it, `result.json` goes to the working directory. Use forward slashes in paths. Separate
-the machine and process files with `;`.
+slice: without it, `result.json` goes to the working directory. Use an absolute
+path for `--outputdir`: with a relative path, `--export-3mf` fails on macOS. Use
+forward slashes in paths. Separate the machine and process files with `;`.
 
 ```sh
-P="C:/Program Files/Bambu Studio/resources/profiles/BBL"
 "C:/Program Files/Bambu Studio/bambu-studio.exe" \
   --slice 0 --arrange 1 --orient 0 \
-  --load-settings "$P/machine/Bambu Lab A1 mini 0.4 nozzle.json;$P/process/0.20mm Standard @BBL A1M.json" \
-  --load-filaments "$P/filament/Bambu PLA Basic @BBL A1M.json" \
-  --export-3mf part.gcode.3mf --outputdir out \
+  --load-settings "presets/machine.json;presets/process.json" \
+  --load-filaments presets/filament.json \
+  --export-3mf part.gcode.3mf --outputdir "$PWD/out" \
   part.stl
 ```
 
@@ -75,22 +95,22 @@ The command writes these files into `--outputdir`:
 - The `--export-3mf` file: a project with the G-code in it. The user can open
   it in Bambu Studio, or send it to the printer.
 
-The exit code is 127 when the slice fails, and is 127 with no output files
-when an option is not known. Always read `error_string`.
+The exit code is not 0 when the slice fails. Always read `error_string`. If there
+is no `result.json`, the slice also failed.
 
-## Filament weight
+## Check the G-code
 
-With the system filament profiles, `total filament weight` in the G-code
-header and `total_used_g` in `result.json` are 0, because the command line
-does not resolve `filament_density` through the profile inheritance. The
-`total filament volume [cm^3]` value is in mm³, not cm³.
+A return code of 0 does not show that the settings are correct. Before you give
+the file to the user, compare these comments in `plate_N.gcode` with the presets:
 
-Calculate the weight from the length:
+- `; layer_height`, `; curr_bed_type`, and `; printer_model`.
+- `; machine_start_gcode`: it must start with the same text as the value in
+  `machine.json`. Line breaks are written as `\n`.
+- `total filament weight [g]`: a value of 0 shows that the filament preset is
+  not complete.
 
-    grams = length_mm × 2.405 mm² × density / 1000
-
-2.405 mm² is the cross-section of 1.75 mm filament. Find the density in the
-`@base` profile of the filament (for example, 1.26 g/cm³ for Bambu PLA Basic).
+The acceleration limits can be lower than in the preset. Bambu Studio applies
+safe limits from `cli_config.json` when it slices from the command line.
 
 ## Limits
 
