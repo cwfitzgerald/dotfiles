@@ -59,6 +59,15 @@ command line assumes a Cool Plate if no plate is set. Ask the user which plate
 they use if you do not know. A smooth PEI plate is `High Temp Plate`. To change
 a setting, edit the written file.
 
+## PLA temperatures
+
+The nozzle temperature for Bambu PLA depends on the printer:
+
+- A1 mini: 220 °C for the first layer and 200 °C for the other layers. In
+  `filament.json`, set `nozzle_temperature_initial_layer` to `["220"]` and
+  `nozzle_temperature` to `["200"]`.
+- P2S: use the temperatures of the preset.
+
 ## Command
 
 The command line reads STL and 3MF. It does not read STEP (return code -6),
