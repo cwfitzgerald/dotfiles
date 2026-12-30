@@ -54,6 +54,8 @@ Useful jj commands:
 
 When creating a workspace (might be referred to as worktrees) (`jj workspace add`), place it inside the repo under `.worktrees/<name>` rather than in a sibling directory. My global git ignore file excludes `.worktrees/`. In a colocated repository, a workspace is also a git worktree, and git commands work in it. If an old workspace is not a git worktree, run `jj git colocation enable` in it. Use `jj workspace remove <name>...` to remove workspaces and delete their directories in one swoop.
 
+`jj git push` signs unsigned commits, which changes their commit hashes and the hashes of their descendants, including `@`. This is expected. Use change IDs, which stay the same, or read the hashes again after the push.
+
 `jj undo` and `jj redo` refuse an operation that was made in another workspace. Use `--allow-cross-workspace` only when you intend to undo or redo that operation.
 
 `jj` currently only supports an "ignore all LFS files" mode, so LFS-tracked files never appear in `jj st` / `jj diff`. When a repo uses Git LFS, use `git status` / `git diff` to inspect those file changes before committing.
